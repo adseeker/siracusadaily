@@ -1,10 +1,10 @@
-name: Newsletter quotidiana
+name: Newsletter SiracusaDaily
 
 on:
   schedule:
-    - cron: "30 6 * * *"
+    - cron: "30 6 * * 1,3,5"
       timezone: "Europe/Rome"
-    - cron: "0 7 * * *"
+    - cron: "0 7 * * 1,3,5"
       timezone: "Europe/Rome"
   workflow_dispatch:
     inputs:
@@ -29,7 +29,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  edition-day:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.calendar.outputs.allowed }}
+    steps:
+      - id: calendar
+        env:
+          TZ: Europe/Rome
+        run: |
+          case "$(date +%u)" in
+            1|3|5) echo 'allowed=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'allowed=false' >> "$GITHUB_OUTPUT" ;;
+          esac
+
   newsletter:
+    needs: edition-day
+    if: needs.edition-day.outputs.allowed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'recovery')
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -102,7 +118,6 @@ jobs:
             --database .automation-state/siracusa_daily.db \
             run \
             --writer openai \
-            --model gpt-5-mini \
             --lookback-hours 168 \
             --item-limit 30 \
             --limit 10 \
