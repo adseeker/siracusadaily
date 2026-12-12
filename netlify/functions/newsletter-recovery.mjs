@@ -1,3 +1,5 @@
+import { isNewsletterDay } from "../lib/newsletter-schedule.mjs";
+
 const ROME_TIME_ZONE = "Europe/Rome";
 const RECOVERY_HOUR = 7;
 const REPOSITORY = "adseeker/siracusadaily";
@@ -21,7 +23,7 @@ export async function runRecovery({
   // La funzione gira alle 05:30 e alle 06:30 UTC. Questo controllo seleziona
   // automaticamente l'invocazione che corrisponde alle 07:30 Europe/Rome,
   // sia con l'ora solare sia con l'ora legale.
-  if (romeHour(now) !== RECOVERY_HOUR) {
+  if (!isNewsletterDay(now) || romeHour(now) !== RECOVERY_HOUR) {
     console.log(`Recupero non necessario in questa finestra UTC: ${now.toISOString()}`);
     return { triggered: false };
   }

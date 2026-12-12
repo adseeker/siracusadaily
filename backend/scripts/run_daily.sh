@@ -41,7 +41,6 @@ fi
     --database "$RUNTIME_DIR/data/siracusa_daily.db" \
     run \
     --writer openai \
-    --model gpt-5-mini \
     --lookback-hours 168 \
     --item-limit 30 \
     --limit 10 \

@@ -12,12 +12,12 @@
 # Due finestre UTC coprono automaticamente ora solare e legale. La funzione
 # inoltra il recovery soltanto quando in Europe/Rome sono le 07:30.
 [functions."newsletter-recovery"]
-  schedule = "30 5,6 * * *"
+  schedule = "30 5,6 * * 1,3,5"
 
 # Due finestre UTC coprono ora solare e legale. Soltanto l'invocazione che
 # corrisponde alle 09:00 Europe/Rome avvia il controllo della consegna Brevo.
 [functions."newsletter-delivery-watchdog"]
-  schedule = "0 7,8 * * *"
+  schedule = "0 7,8 * * 1,3,5"
 
 [[headers]]
   for = "/*"

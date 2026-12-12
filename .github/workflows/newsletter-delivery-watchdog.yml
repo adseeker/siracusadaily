@@ -8,7 +8,23 @@ permissions:
   issues: write
 
 jobs:
+  edition-day:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.calendar.outputs.allowed }}
+    steps:
+      - id: calendar
+        env:
+          TZ: Europe/Rome
+        run: |
+          case "$(date +%u)" in
+            1|3|5) echo 'allowed=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'allowed=false' >> "$GITHUB_OUTPUT" ;;
+          esac
+
   delivery-check:
+    needs: edition-day
+    if: needs.edition-day.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

@@ -16,7 +16,7 @@ from .categories import CATEGORY_ORDER
 from .email_subject import EmailSubjectError, validate_email_subject
 from .text import normalize_text
 
-DEFAULT_MODEL = "gpt-5-mini"
+DEFAULT_MODEL = "gpt-6.1-terra"
 SECTIONS = set(CATEGORY_ORDER)
 
 # This is a publication gate, not a classifier for the newsletter body. A story

@@ -1,3 +1,5 @@
+import { isNewsletterDay } from "../lib/newsletter-schedule.mjs";
+
 const ROME_TIME_ZONE = "Europe/Rome";
 const WATCHDOG_HOUR = 9;
 const REPOSITORY = "adseeker/siracusadaily";
@@ -20,7 +22,7 @@ export async function runDeliveryWatchdog({
 } = {}) {
   // Netlify invokes both UTC windows; only the one matching 09:00 in Rome
   // dispatches the check, independently of daylight-saving time.
-  if (romeHour(now) !== WATCHDOG_HOUR) {
+  if (!isNewsletterDay(now) || romeHour(now) !== WATCHDOG_HOUR) {
     console.log(`Controllo consegna escluso in questa finestra UTC: ${now.toISOString()}`);
     return { triggered: false };
   }
