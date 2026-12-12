@@ -22,7 +22,10 @@ export async function runDeliveryWatchdog({
 } = {}) {
   // Netlify invokes both UTC windows; only the one matching 09:00 in Rome
   // dispatches the check, independently of daylight-saving time.
-  if (!isNewsletterDay(now) || romeHour(now) !== WATCHDOG_HOUR) {
+  if (!isNewsletterDay(now)) {
+    return { triggered: false, reason: "off-day" };
+  }
+  if (romeHour(now) !== WATCHDOG_HOUR) {
     console.log(`Controllo consegna escluso in questa finestra UTC: ${now.toISOString()}`);
     return { triggered: false };
   }

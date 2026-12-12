@@ -29,6 +29,7 @@ for (const [season, monday, recoveryAt, watchdogAt] of [
           },
         });
         assert.equal(result.triggered, expected, now.toISOString());
+        assert.equal(result.reason, expected ? undefined : "off-day");
         assert.equal(calls, Number(expected), now.toISOString());
       }
     }
